@@ -75,7 +75,21 @@ h1, h2, p { margin: 0; }
         <button id="back" class="btn" type="button">待合室へ戻る</button>
       </div>
     </section>
-  </main>
+  </main><button type="button" class="pc-screen" hidden>全画面</button>
+<script>
+(()=>{
+ const button=document.querySelector('.pc-screen')
+ if(!document.fullscreenEnabled)return
+ button.hidden=false
+ button.onclick=async()=>{
+  try{
+   if(document.fullscreenElement)await document.exitFullscreen()
+   else await document.documentElement.requestFullscreen()
+  }catch{button.textContent='F11で全画面'}
+ }
+ document.addEventListener('fullscreenchange',()=>button.textContent=document.fullscreenElement?'元に戻す':'全画面')
+})()
+</script>
 
 <style>
 #orbit-game { position: relative; width: 100%; aspect-ratio: 2 / 3; max-width: 440px; margin-inline: auto; }
@@ -102,6 +116,17 @@ h1, h2, p { margin: 0; }
 #orbit-game #upgrade progress { width: 100%; }
 #orbit-game .upgrade-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 #orbit-game .eyebrow { display: none; }
+
+.pc-controls{display:contents}
+.pc-screen{display:none}
+@media (min-width: 761px) and (any-pointer:fine){
+ .pc-screen:not([hidden]){display:block;position:fixed;bottom:4px;left:4px;z-index:5;padding:4px 8px;min-height:30px;font:13px system-ui;color:white;background:#19322ef0;border:1px solid #839e93;border-radius:6px;cursor:pointer}
+
+ #orbit-game{max-width:min(440px,calc((100dvh - 16px)*2/3))}
+ #orbit-game .overlay{overflow:auto;align-items:safe center}
+ #orbit-game #title-art{max-height:min(355px,40dvh)}
+ #orbit-game .menu-panel{max-width:100%;gap:6px;padding:8px}
+}
 </style>
 <script>
 (() => {
